@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ujian A.1</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+min-height:100vh;
+background:linear-gradient(90deg,#e4576e,#8e5bd9);
+display:flex;
+flex-direction:column;
+}
+
+/* HEADER */
+.header{
+background:#bca8d9;
+padding:40px 60px;
+border-bottom-left-radius:80px;
+border-bottom-right-radius:80px;
+color:white;
+}
+
+.header h1{
+font-size:28px;
+margin-bottom:10px;
+}
+
+/* MAIN CONTENT */
+.main{
+flex:1;
+display:flex;
+padding:40px 60px;
+gap:60px;
+}
+
+/* LEFT SIDE */
+.left{
+flex:1;
+}
+
+.soal{
+margin-bottom:40px;
+font-size:16px;
+}
+
+.options{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px 40px;
+}
+
+.options button{
+padding:18px;
+border:none;
+border-radius:40px;
+background:#c89be0;
+cursor:pointer;
+transition:0.3s;
+}
+
+.options button:hover{
+transform:translateY(-4px);
+}
+
+.options button.active{
+background:#6ed36e;
+color:white;
+}
+
+/* RIGHT SIDE */
+.right{
+width:260px;
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.toggle-btn{
+padding:10px;
+border:none;
+border-radius:25px;
+background:#6c5ce7;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+.toggle-btn:hover{
+transform:scale(1.05);
+}
+
+.number-grid{
+flex:1;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+overflow-y:auto;
+padding-right:5px;
+scroll-behavior:smooth;
+}
+
+.number-grid.hidden{
+display:none;
+}
+
+.number-grid div{
+height:55px;
+background:#d3b3e6;
+border-radius:30px;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+transition:0.3s;
+}
+
+.number-grid div:hover{
+background:#b08cd4;
+}
+
+.number-grid .active{
+background:#6b8ecf;
+color:white;
+}
+
+/* FOOTER NAV */
+.footer{
+background:#bca8d9;
+padding:40px 60px;
+border-top-left-radius:80px;
+border-top-right-radius:80px;
+display:flex;
+justify-content:space-between;
+}
+
+.footer button{
+width:200px;
+padding:15px;
+border:none;
+border-radius:40px;
+background:#eaeaea;
+font-size:18px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.footer button:hover{
+transform:translateY(-4px);
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+<h1>UJIAN A.1</h1>
+<p>Lorem ipsum dolor sit amet consectetur adipiscing elit.</p>
+</div>
+
+<div class="main">
+
+<div class="left">
+<div class="soal">
+Lorem ipsum dolor sit amet consectetur adipiscing elit.
+</div>
+
+<div class="options">
+<button onclick="select(this)">A. jawaban A</button>
+<button onclick="select(this)">B. jawaban B</button>
+<button onclick="select(this)">C. jawaban C</button>
+<button onclick="select(this)">D. jawaban D</button>
+</div>
+</div>
+
+<div class="right">
+<button class="toggle-btn" onclick="toggleNav()">Sembunyikan Nomor</button>
+<div class="number-grid" id="grid"></div>
+</div>
+
+</div>
+
+<div class="footer">
+<button>PREVIOUS</button>
+<button>NEXT</button>
+</div>
+
+<script>
+const grid=document.getElementById("grid");
+const toggleButton=document.querySelector(".toggle-btn");
+
+let totalSoal=50;
+
+for(let i=1;i<=totalSoal;i++){
+let div=document.createElement("div");
+div.innerText=i;
+grid.appendChild(div);
+}
+
+function select(btn){
+document.querySelectorAll(".options button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+}
+
+function toggleNav(){
+grid.classList.toggle("hidden");
+if(grid.classList.contains("hidden")){
+toggleButton.innerText="Tampilkan Nomor";
+}else{
+toggleButton.innerText="Sembunyikan Nomor";
+}
+}
+</script>
+
+</body>
+</html>

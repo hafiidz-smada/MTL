@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turunan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:#e9eef4;
+    overflow-x:hidden;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    height:90px;
+    background:linear-gradient(90deg,#55d6e4,#1c5fb8);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 60px;
+    color:white;
+}
+
+header img{
+    width:70px;
+}
+
+header p{
+    font-size:13px;
+    letter-spacing:2px;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    position:relative;
+    min-height:100vh;
+    background:#d9dde2;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+}
+
+/* TOP WAVE */
+.hero::before{
+    content:"";
+    position:absolute;
+    top:0;
+    width:100%;
+    height:260px;
+    background:#9ec3de;
+    border-bottom-left-radius:70% 100%;
+    border-bottom-right-radius:70% 100%;
+}
+
+/* BOTTOM WAVE */
+.hero::after{
+    content:"";
+    position:absolute;
+    bottom:-120px;
+    width:100%;
+    height:260px;
+    background:#9ec3de;
+    border-top-left-radius:70% 100%;
+    border-top-right-radius:70% 100%;
+}
+
+.hero h1{
+    position:relative;
+    font-size:38px;
+    font-weight:300;
+    color:white;
+    margin-bottom:80px;
+    margin-top:-120px;
+}
+
+/* CARD AREA */
+
+.card-wrapper{
+    position:relative;
+    display:flex;
+    gap:180px;
+    z-index:2;
+}
+
+.card{
+    width:340px;
+    height:380px;
+    border-radius:45px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+    font-size:24px;
+    font-weight:600;
+    text-decoration:none;
+    cursor:pointer;
+    transition:all 0.25s ease;
+}
+
+.card img{
+    width:160px;
+    margin-bottom:25px;
+}
+
+.card:hover{
+    transform:translateY(-8px) scale(1.03);
+}
+
+.card:active{
+    transform:scale(0.97);
+}
+
+.orange{
+    background:linear-gradient(135deg,#ff9a44,#ff7a18);
+}
+
+.purple{
+    background:linear-gradient(135deg,#b76cff,#8e2de2);
+}
+
+/* ================= SECTION ================= */
+
+.section{
+    min-height:100vh;
+    background:#d9dde2;
+    padding:120px 120px 180px 120px;
+}
+
+.box{
+    background:#79acd3;
+    padding:60px;
+    border-radius:35px;
+    margin-bottom:80px;
+    position:relative;
+    overflow:hidden;
+}
+
+.box::after{
+    content:"";
+    position:absolute;
+    bottom:-50px;
+    left:0;
+    width:100%;
+    height:120px;
+    background:rgba(255,255,255,0.15);
+    border-top-left-radius:60% 100%;
+    border-top-right-radius:60% 100%;
+}
+
+.box h2{
+    font-size:30px;
+    margin-bottom:20px;
+}
+
+.box p{
+    line-height:1.8;
+}
+
+.center{
+    text-align:center;
+}
+
+/* ================= NAVBAR BAWAH ================= */
+
+.bottom-nav{
+    position:fixed;
+    bottom:25px;
+    left:50%;
+    transform:translateX(-50%);
+    background:linear-gradient(90deg,#2196f3,#1c7ed6);
+    width:420px;
+    height:65px;
+    border-radius:40px;
+    display:flex;
+    align-items:center;
+    justify-content:space-around;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    z-index:999;
+}
+
+.bottom-nav a{
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+    padding:10px 18px;
+    border-radius:25px;
+    transition:all 0.2s ease;
+}
+
+.bottom-nav a:hover{
+    background:rgba(255,255,255,0.2);
+}
+
+.bottom-nav a:active{
+    transform:scale(0.92);
+}
+
+.bottom-nav .active{
+    background:linear-gradient(180deg,#3a8bfd,#295ee6);
+    padding:14px 25px;
+    border-radius:30px;
+    font-weight:600;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+    .card-wrapper{
+        flex-direction:column;
+        gap:40px;
+    }
+
+    .section{
+        padding:80px 30px 180px 30px;
+    }
+
+    .bottom-nav{
+        width:90%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="img/logo.png" alt="logo">
+    <p>DESIGNED BY TECHONE</p>
+</header>
+
+<section class="hero">
+    <h1>Hari ini mau belajar apa?!</h1>
+
+    <div class="card-wrapper">
+        <a href="materi.html" class="card orange">
+            <img src="img/book.png">
+            Materi-Materi<br>turunan
+        </a>
+
+        <a href="latihan.html" class="card purple">
+            <img src="img/paper.png">
+            Latihan Soal<br>turunan
+        </a>
+    </div>
+</section>
+
+<section class="section">
+    <div class="box">
+        <h2>TUJUAN PEMBELAJARAN</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit...</p>
+
+        <h2 style="margin-top:40px;">SEJARAH TURUNAN</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit...</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="box">
+        <h2>PRESEBTED By</h2>
+        <ol>
+            <li>RIVANI AS WEBSITE EDITOR</li>
+            <li></li>
+            <li></li>
+            <li></li>
+        </ol>
+    </div>
+
+    <div class="box center">
+        <h2>QUOTES</h2>
+        <p>Lorem ipsum dolor sit amet...</p>
+    </div>
+</section>
+
+<div class="bottom-nav">
+    <a href="materi.html">Materi</a>
+    <a href="index.html" class="active">Halaman Utama</a>
+    <a href="latihan.html">Latsol</a>
+</div>
+
+</body>
+</html>

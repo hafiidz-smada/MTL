@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latihan Soal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#e7e7e7;
+overflow-x:hidden;
+}
+
+/* HEADER */
+
+header{
+height:90px;
+background:linear-gradient(90deg,#ff5e62,#8f44fd);
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 60px;
+color:white;
+}
+
+header img{
+width:80px;
+}
+
+header p{
+font-size:12px;
+letter-spacing:2px;
+}
+
+/* HERO */
+
+.hero{
+position:relative;
+min-height:100vh;
+padding-top:80px;
+display:flex;
+flex-direction:column;
+align-items:center;
+overflow:hidden;
+}
+
+/* TOP WAVE */
+.hero::before{
+content:"";
+position:absolute;
+top:0;
+width:100%;
+height:260px;
+background:#b9a6d9;
+border-bottom-left-radius:70% 100%;
+border-bottom-right-radius:70% 100%;
+z-index:-1;
+}
+
+/* BOTTOM WAVE */
+.hero::after{
+content:"";
+position:absolute;
+bottom:-120px;
+width:100%;
+height:300px;
+background:#b9a6d9;
+border-top-left-radius:70% 100%;
+border-top-right-radius:70% 100%;
+z-index:-1;
+}
+
+.hero h1{
+color:white;
+font-weight:800;
+align-self:flex-start;
+margin-left:100px;
+margin-bottom:100px;
+}
+
+/* MENU BUTTON */
+
+.menu-row{
+display:flex;
+gap:120px;
+margin-bottom:80px;
+}
+
+.menu-btn{
+width:380px;
+height:160px;
+background:#c996df;
+border-radius:50px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:48px;
+font-weight:800;
+color:white;
+text-decoration:none;
+transition:0.3s;
+cursor:pointer;
+}
+
+.menu-btn:hover{
+transform:translateY(-10px) scale(1.05);
+}
+
+.menu-btn:active{
+transform:scale(0.95);
+}
+
+/* CENTER BUTTON */
+
+.center-btn{
+width:420px;
+height:180px;
+background:#8c97c9;
+border-radius:60px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:50px;
+font-weight:800;
+color:white;
+text-decoration:none;
+transition:0.3s;
+}
+
+.center-btn:hover{
+transform:translateY(-10px) scale(1.05);
+}
+
+.center-btn:active{
+transform:scale(0.95);
+}
+
+/* NAVBAR */
+
+.bottom-nav{
+position:fixed;
+bottom:25px;
+left:50%;
+transform:translateX(-50%);
+background:linear-gradient(90deg,#6a11cb,#8f44fd);
+width:420px;
+height:65px;
+border-radius:40px;
+display:flex;
+align-items:center;
+justify-content:space-around;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.bottom-nav a{
+color:white;
+text-decoration:none;
+font-size:14px;
+padding:12px 20px;
+border-radius:30px;
+transition:0.2s;
+}
+
+.bottom-nav a:hover{
+background:rgba(255,255,255,0.2);
+}
+
+.bottom-nav a:active{
+transform:scale(0.9);
+}
+
+.active{
+background:#5f2eea;
+font-weight:600;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+.menu-row{
+flex-direction:column;
+gap:40px;
+}
+
+.menu-btn,.center-btn{
+width:90%;
+font-size:36px;
+}
+
+.hero h1{
+margin-left:30px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<img src="img/logo.png">
+<p>DESIGNED BY TECHONE</p>
+</header>
+
+<section class="hero">
+
+<h1>LATIHAN SOAL</h1>
+
+<div class="menu-row">
+<a href="latsol-aljabar.html" class="menu-btn">ALJABAR</a>
+<a href="latsol-trigonometri.html" class="menu-btn">TRIGONOMETRI</a>
+</div>
+
+<a href="ulangan.html" class="center-btn">ULANGAN HARIAN</a>
+
+</section>
+
+<div class="bottom-nav">
+<a href="materi.html">Materi</a>
+<a href="index.html">Halaman Utama</a>
+<a href="latihan.html" class="active">Latsol</a>
+</div>
+
+</body>
+</html>
